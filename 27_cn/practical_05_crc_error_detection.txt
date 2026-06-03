@@ -1,0 +1,181 @@
+END SEM COMPUTER NETWORKS LAB IT302P
+PRACTICAL 5: CYCLIC REDUNDANCY CHECK (CRC)
+
+AIM:
+To implement the error detecting code Cyclic Redundancy Check (CRC) of the data link layer using various CRC polynomials.
+
+REQUIREMENTS:
+1. C compiler
+2. Text editor
+3. Terminal or Command Prompt
+
+THEORY:
+Cyclic Redundancy Check (CRC) is an error detection technique used in the data link layer. It detects errors in transmitted frames by using binary division.
+
+In CRC, the sender appends redundant bits called CRC bits to the data. These bits are calculated using a generator polynomial. The receiver divides the received codeword by the same polynomial. If the remainder is zero, the data is assumed to be error-free. If the remainder is non-zero, an error is detected.
+
+COMMON CRC POLYNOMIALS:
+
+1. CRC-3:
+Polynomial: x^3 + x + 1
+Binary: 1011
+
+2. CRC-4:
+Polynomial: x^4 + x + 1
+Binary: 10011
+
+3. CRC-8:
+Polynomial: x^8 + x^2 + x + 1
+Binary: 100000111
+
+4. CRC-CCITT:
+Polynomial: x^16 + x^12 + x^5 + 1
+Binary: 10001000000100001
+
+PRINCIPLE:
+1. Append r zero bits to the data, where r is the degree of the generator polynomial.
+2. Divide the appended data by the generator using modulo-2 division.
+3. The remainder obtained is the CRC.
+4. Append CRC to original data to form the transmitted codeword.
+5. Receiver divides the codeword by the same generator.
+6. Zero remainder means no error detected.
+7. Non-zero remainder means error detected.
+
+ALGORITHM:
+1. Read data bits from the user.
+2. Read generator polynomial bits from the user.
+3. Append zeros to the data. Number of zeros equals generator length minus 1.
+4. Perform modulo-2 division.
+5. Extract the remainder as CRC bits.
+6. Append CRC bits to original data.
+7. Display transmitted codeword.
+8. At receiver side, divide received codeword by the generator.
+9. Check the final remainder.
+10. Display whether error is detected.
+
+PROGRAM:
+
+#include <stdio.h>
+#include <string.h>
+
+#define MAX 200
+
+void xor_division(char dividend[], const char divisor[], int data_len, int divisor_len) {
+    for (int i = 0; i <= data_len - divisor_len; i++) {
+        if (dividend[i] == '1') {
+            for (int j = 0; j < divisor_len; j++) {
+                dividend[i + j] = (dividend[i + j] == divisor[j]) ? '0' : '1';
+            }
+        }
+    }
+}
+
+int has_error(const char remainder[], int start, int end) {
+    for (int i = start; i < end; i++) {
+        if (remainder[i] == '1') {
+            return 1;
+        }
+    }
+    return 0;
+}
+
+int main(void) {
+    char data[MAX], generator[MAX], temp[MAX], codeword[MAX], received[MAX];
+    int data_len, generator_len, crc_len;
+
+    printf("Enter data bits: ");
+    scanf("%s", data);
+
+    printf("Enter generator polynomial bits: ");
+    scanf("%s", generator);
+
+    data_len = strlen(data);
+    generator_len = strlen(generator);
+    crc_len = generator_len - 1;
+
+    strcpy(temp, data);
+    for (int i = 0; i < crc_len; i++) {
+        temp[data_len + i] = '0';
+    }
+    temp[data_len + crc_len] = '\0';
+
+    char division[MAX];
+    strcpy(division, temp);
+
+    xor_division(division, generator, strlen(temp), generator_len);
+
+    strcpy(codeword, data);
+    for (int i = 0; i < crc_len; i++) {
+        codeword[data_len + i] = division[data_len + i];
+    }
+    codeword[data_len + crc_len] = '\0';
+
+    printf("CRC bits: ");
+    for (int i = data_len; i < data_len + crc_len; i++) {
+        printf("%c", division[i]);
+    }
+    printf("\n");
+
+    printf("Transmitted codeword: %s\n", codeword);
+
+    printf("Enter received codeword: ");
+    scanf("%s", received);
+
+    strcpy(division, received);
+    xor_division(division, generator, strlen(received), generator_len);
+
+    if (has_error(division, strlen(received) - crc_len, strlen(received))) {
+        printf("Error detected in received data.\n");
+    } else {
+        printf("No error detected in received data.\n");
+    }
+
+    return 0;
+}
+
+COMPILATION:
+gcc crc.c -o crc
+
+EXECUTION:
+./crc
+
+SAMPLE OUTPUT 1:
+
+Enter data bits: 1101011011
+Enter generator polynomial bits: 10011
+CRC bits: 1110
+Transmitted codeword: 11010110111110
+Enter received codeword: 11010110111110
+No error detected in received data.
+
+SAMPLE OUTPUT 2:
+
+Enter data bits: 1101011011
+Enter generator polynomial bits: 10011
+CRC bits: 1110
+Transmitted codeword: 11010110111110
+Enter received codeword: 11010110111111
+Error detected in received data.
+
+EXAMPLE POLYNOMIAL INPUTS:
+
+Polynomial name      Binary input
+CRC-3                1011
+CRC-4                10011
+CRC-8                100000111
+CRC-CCITT            10001000000100001
+
+OBSERVATION:
+1. CRC uses modulo-2 binary division.
+2. Sender appends CRC bits to the original data.
+3. Receiver performs division using the same generator polynomial.
+4. Zero remainder indicates no error detected.
+5. Non-zero remainder indicates error in the received data.
+
+ADVANTAGES:
+1. CRC is simple and fast.
+2. It detects common transmission errors effectively.
+3. It is widely used in Ethernet, storage devices, and communication protocols.
+
+RESULT:
+Cyclic Redundancy Check (CRC) for data link layer error detection was implemented successfully using different generator polynomials.

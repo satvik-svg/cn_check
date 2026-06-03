@@ -1,0 +1,125 @@
+COMPUTER NETWORKS LAB PRACTICAL
+LAB 6: DETERMINE IP ADDRESS CLASS AND CONVERT DOTTED DECIMAL IP TO 32-BIT ADDRESS
+
+AIM:
+To implement a program that determines whether an IP address belongs to class A, B, C, D, or E and converts the dotted decimal IP address into a 32-bit binary address.
+
+REQUIREMENTS:
+1. C compiler
+2. Text editor
+3. Terminal or Command Prompt
+
+THEORY:
+An IPv4 address is a 32-bit address written in dotted decimal notation. It contains four octets separated by dots. Each octet ranges from 0 to 255.
+
+Example:
+192.168.1.10
+
+In binary form, each octet is represented using 8 bits.
+
+CLASSFUL IPV4 ADDRESSING:
+
+Class A:
+First octet range: 0 to 127
+Default subnet mask: 255.0.0.0
+Use: Large networks
+
+Class B:
+First octet range: 128 to 191
+Default subnet mask: 255.255.0.0
+Use: Medium networks
+
+Class C:
+First octet range: 192 to 223
+Default subnet mask: 255.255.255.0
+Use: Small networks
+
+Class D:
+First octet range: 224 to 239
+Use: Multicast
+
+Class E:
+First octet range: 240 to 255
+Use: Experimental
+
+Note:
+0.x.x.x and 127.x.x.x are special ranges, but they still fall in the Class A first-octet range for basic classful identification.
+
+ALGORITHM:
+1. Read IPv4 address in dotted decimal format.
+2. Split the address into four octets.
+3. Validate that each octet is between 0 and 255.
+4. Determine the IP class using the first octet.
+5. Convert each octet into 8-bit binary.
+6. Display the class and 32-bit binary address.
+
+PROGRAM:
+
+#include <stdio.h>
+
+void print_binary(int value) {
+    for (int i = 7; i >= 0; i--) {
+        printf("%d", (value >> i) & 1);
+    }
+}
+
+int main(void) {
+    int a, b, c, d;
+
+    printf("Enter IPv4 address: ");
+    if (scanf("%d.%d.%d.%d", &a, &b, &c, &d) != 4) {
+        printf("Invalid IP address format.\n");
+        return 1;
+    }
+
+    if (a < 0 || a > 255 || b < 0 || b > 255 ||
+        c < 0 || c > 255 || d < 0 || d > 255) {
+        printf("Invalid IP address. Octets must be between 0 and 255.\n");
+        return 1;
+    }
+
+    printf("IP Address: %d.%d.%d.%d\n", a, b, c, d);
+
+    if (a <= 127) {
+        printf("Class: A\n");
+    } else if (a <= 191) {
+        printf("Class: B\n");
+    } else if (a <= 223) {
+        printf("Class: C\n");
+    } else if (a <= 239) {
+        printf("Class: D\n");
+    } else {
+        printf("Class: E\n");
+    }
+
+    printf("32-bit binary address: ");
+    print_binary(a);
+    printf(".");
+    print_binary(b);
+    printf(".");
+    print_binary(c);
+    printf(".");
+    print_binary(d);
+    printf("\n");
+
+    return 0;
+}
+
+COMPILATION AND EXECUTION:
+gcc ip_class.c -o ip_class
+./ip_class
+
+SAMPLE OUTPUT:
+
+Enter IPv4 address: 192.168.1.10
+IP Address: 192.168.1.10
+Class: C
+32-bit binary address: 11000000.10101000.00000001.00001010
+
+OBSERVATION:
+1. The first octet determines the class of the IP address.
+2. Each decimal octet is converted into an 8-bit binary value.
+3. Four 8-bit octets together form a 32-bit IPv4 address.
+
+RESULT:
+The program to determine the IP address class and convert the dotted decimal IP address into a 32-bit binary address was implemented successfully.

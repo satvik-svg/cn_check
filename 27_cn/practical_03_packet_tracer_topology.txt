@@ -1,0 +1,131 @@
+END SEM COMPUTER NETWORKS LAB IT302P
+PRACTICAL 3: SIMULATE AND CONFIGURE A NETWORK TOPOLOGY USING PACKET TRACER
+
+AIM:
+To simulate and configure a network topology using Cisco Packet Tracer software.
+
+REQUIREMENTS:
+1. Cisco Packet Tracer software
+2. PCs
+3. Switch
+4. Router
+5. Copper straight-through cables
+6. IP addressing plan
+
+THEORY:
+Cisco Packet Tracer is a network simulation tool used to design, configure, and test computer networks. It allows users to create topologies using routers, switches, PCs, servers, and cables.
+
+Using Packet Tracer, we can configure IP addresses, gateways, routing, and test connectivity using ping and simulation mode.
+
+NETWORK TOPOLOGY:
+
+            Router0
+               |
+            Switch0
+       /        |        \
+     PC0       PC1       PC2
+
+IP ADDRESS PLAN:
+
+Device      Interface       IP Address        Subnet Mask        Gateway
+Router0     G0/0            192.168.1.1       255.255.255.0      -
+PC0         FastEthernet0   192.168.1.10      255.255.255.0      192.168.1.1
+PC1         FastEthernet0   192.168.1.11      255.255.255.0      192.168.1.1
+PC2         FastEthernet0   192.168.1.12      255.255.255.0      192.168.1.1
+
+PROCEDURE:
+1. Open Cisco Packet Tracer.
+2. Place one router, one switch, and three PCs in the workspace.
+3. Select copper straight-through cable.
+4. Connect PC0 to Switch0.
+5. Connect PC1 to Switch0.
+6. Connect PC2 to Switch0.
+7. Connect Switch0 to Router0.
+8. Configure IP address on Router0 interface G0/0.
+9. Configure IP address, subnet mask, and default gateway on each PC.
+10. Test connectivity using ping.
+
+ROUTER CONFIGURATION:
+
+Click Router0, open CLI, and enter:
+
+enable
+configure terminal
+interface gigabitEthernet 0/0
+ip address 192.168.1.1 255.255.255.0
+no shutdown
+exit
+exit
+write memory
+
+Note:
+If the router uses FastEthernet instead of GigabitEthernet, use:
+interface fastEthernet 0/0
+
+PC CONFIGURATION:
+
+For PC0:
+1. Click PC0.
+2. Open Desktop tab.
+3. Open IP Configuration.
+4. Enter:
+   IP Address: 192.168.1.10
+   Subnet Mask: 255.255.255.0
+   Default Gateway: 192.168.1.1
+
+For PC1:
+IP Address: 192.168.1.11
+Subnet Mask: 255.255.255.0
+Default Gateway: 192.168.1.1
+
+For PC2:
+IP Address: 192.168.1.12
+Subnet Mask: 255.255.255.0
+Default Gateway: 192.168.1.1
+
+CONNECTIVITY TEST:
+
+From PC0 Command Prompt:
+ping 192.168.1.11
+ping 192.168.1.12
+ping 192.168.1.1
+
+From PC1 Command Prompt:
+ping 192.168.1.10
+ping 192.168.1.12
+
+SAMPLE OUTPUT:
+
+PC> ping 192.168.1.11
+
+Pinging 192.168.1.11 with 32 bytes of data:
+Reply from 192.168.1.11: bytes=32 time<1ms TTL=128
+Reply from 192.168.1.11: bytes=32 time<1ms TTL=128
+Reply from 192.168.1.11: bytes=32 time<1ms TTL=128
+Reply from 192.168.1.11: bytes=32 time<1ms TTL=128
+
+Ping statistics for 192.168.1.11:
+Packets: Sent = 4, Received = 4, Lost = 0
+
+SIMULATION MODE:
+1. Click Simulation mode.
+2. Select ICMP protocol.
+3. Send a simple PDU from PC0 to PC1.
+4. Observe packet movement from PC0 to switch and then to PC1.
+5. Check successful status in the event list.
+
+OBSERVATION:
+1. Devices were connected using copper straight-through cables.
+2. Router interface was enabled using no shutdown command.
+3. PCs were assigned IP addresses in the same network.
+4. Ping was successful between PCs.
+5. Packet movement was observed in simulation mode.
+
+TROUBLESHOOTING:
+1. If router port is red, use no shutdown command.
+2. If ping fails, check IP address and subnet mask.
+3. Verify that the default gateway is set correctly.
+4. Check cable type and connected ports.
+
+RESULT:
+A network topology was simulated and configured successfully using Cisco Packet Tracer. Connectivity between devices was verified using ping and simulation mode.

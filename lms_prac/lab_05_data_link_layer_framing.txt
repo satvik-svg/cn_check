@@ -1,0 +1,150 @@
+COMPUTER NETWORKS LAB PRACTICAL
+LAB 5: IMPLEMENT DATA LINK LAYER FRAMING METHODS
+
+AIM:
+To implement data link layer framing methods such as character count, byte stuffing, and bit stuffing.
+
+REQUIREMENTS:
+1. C compiler
+2. Text editor
+3. Terminal or Command Prompt
+
+THEORY:
+Framing is the process of dividing a continuous stream of bits into manageable units called frames. The data link layer uses framing to identify the beginning and ending of each frame.
+
+FRAMING METHODS:
+
+1. Character Count:
+A count field is added at the beginning of a frame. The count indicates the number of characters in the frame including the count field.
+
+2. Byte Stuffing:
+Special flag bytes mark the start and end of a frame. If the data contains a flag byte or escape byte, an escape byte is inserted before it.
+
+3. Bit Stuffing:
+A special flag bit pattern 01111110 marks frame boundaries. To prevent confusion with the flag, a 0 is inserted after every five consecutive 1 bits in the data.
+
+ALGORITHM:
+
+Character count:
+1. Read the number of frames.
+2. Read data for each frame.
+3. Add count value before each frame.
+4. Display the framed data.
+
+Byte stuffing:
+1. Use F as the flag character.
+2. Use E as the escape character.
+3. Start frame with F.
+4. If data contains F or E, insert E before it.
+5. End frame with F.
+
+Bit stuffing:
+1. Use 01111110 as the flag.
+2. Read the input bit stream.
+3. Count consecutive 1 bits.
+4. After five consecutive 1 bits, insert a 0.
+5. Add flag at the beginning and end.
+
+PROGRAM:
+
+#include <stdio.h>
+#include <string.h>
+
+#define MAX 200
+
+void character_count(void) {
+    int n;
+    char frame[10][MAX];
+
+    printf("\nCharacter Count Framing\n");
+    printf("Enter number of frames: ");
+    scanf("%d", &n);
+
+    for (int i = 0; i < n; i++) {
+        printf("Enter frame %d data: ", i + 1);
+        scanf("%s", frame[i]);
+    }
+
+    printf("Framed data: ");
+    for (int i = 0; i < n; i++) {
+        printf("%zu%s", strlen(frame[i]) + 1, frame[i]);
+    }
+    printf("\n");
+}
+
+void byte_stuffing(void) {
+    char data[MAX];
+
+    printf("\nByte Stuffing\n");
+    printf("Enter data using characters F and E if needed: ");
+    scanf("%s", data);
+
+    printf("Stuffed frame: F");
+    for (int i = 0; data[i] != '\0'; i++) {
+        if (data[i] == 'F' || data[i] == 'E') {
+            printf("E");
+        }
+        printf("%c", data[i]);
+    }
+    printf("F\n");
+}
+
+void bit_stuffing(void) {
+    char data[MAX];
+    int count = 0;
+
+    printf("\nBit Stuffing\n");
+    printf("Enter bit stream: ");
+    scanf("%s", data);
+
+    printf("Stuffed frame: 01111110");
+    for (int i = 0; data[i] != '\0'; i++) {
+        printf("%c", data[i]);
+
+        if (data[i] == '1') {
+            count++;
+            if (count == 5) {
+                printf("0");
+                count = 0;
+            }
+        } else {
+            count = 0;
+        }
+    }
+    printf("01111110\n");
+}
+
+int main(void) {
+    character_count();
+    byte_stuffing();
+    bit_stuffing();
+    return 0;
+}
+
+COMPILATION AND EXECUTION:
+gcc framing.c -o framing
+./framing
+
+SAMPLE OUTPUT:
+
+Character Count Framing
+Enter number of frames: 2
+Enter frame 1 data: HELLO
+Enter frame 2 data: WORLD
+Framed data: 6HELLO6WORLD
+
+Byte Stuffing
+Enter data using characters F and E if needed: AEFBCF
+Stuffed frame: FAEEEFBCEFF
+
+Bit Stuffing
+Enter bit stream: 01111110111110
+Stuffed frame: 01111110011111010111110001111110
+
+OBSERVATION:
+1. Character count adds a length field to each frame.
+2. Byte stuffing uses an escape character before flag or escape characters in data.
+3. Bit stuffing inserts 0 after five consecutive 1 bits.
+
+RESULT:
+Character count, byte stuffing, and bit stuffing framing methods were implemented successfully.

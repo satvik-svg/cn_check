@@ -1,0 +1,177 @@
+COMPUTER NETWORKS LAB PRACTICAL
+LAB 9: CLIENT-SERVER COMMUNICATION USING SOCKETS
+
+AIM:
+To implement client-server communication using sockets where the server sends the current system time to the client.
+
+REQUIREMENTS:
+1. C compiler
+2. Two terminal windows
+3. TCP/IP network stack
+
+THEORY:
+Socket programming allows two systems or processes to communicate over a network. In this practical, a TCP server waits for a client connection. When the client connects, the server sends the current system time to the client.
+
+TCP is connection-oriented and reliable. It ensures that data is delivered in order and without loss.
+
+SERVER ALGORITHM:
+1. Create a TCP socket.
+2. Bind the socket to an IP address and port.
+3. Listen for client connection.
+4. Accept client request.
+5. Get current system time.
+6. Send time to client.
+7. Close connection.
+
+CLIENT ALGORITHM:
+1. Create a TCP socket.
+2. Connect to server IP and port.
+3. Receive time from server.
+4. Display received time.
+5. Close connection.
+
+SERVER PROGRAM:
+
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <time.h>
+#include <unistd.h>
+#include <arpa/inet.h>
+#include <sys/socket.h>
+
+#define PORT 8080
+
+int main(void) {
+    int server_fd;
+    int client_fd;
+    struct sockaddr_in address;
+    socklen_t address_len = sizeof(address);
+    int opt = 1;
+
+    server_fd = socket(AF_INET, SOCK_STREAM, 0);
+    if (server_fd < 0) {
+        perror("socket");
+        return 1;
+    }
+
+    setsockopt(server_fd, SOL_SOCKET, SO_REUSEADDR, &opt, sizeof(opt));
+
+    memset(&address, 0, sizeof(address));
+    address.sin_family = AF_INET;
+    address.sin_addr.s_addr = INADDR_ANY;
+    address.sin_port = htons(PORT);
+
+    if (bind(server_fd, (struct sockaddr *)&address, sizeof(address)) < 0) {
+        perror("bind");
+        close(server_fd);
+        return 1;
+    }
+
+    if (listen(server_fd, 3) < 0) {
+        perror("listen");
+        close(server_fd);
+        return 1;
+    }
+
+    printf("Time server is running on port %d...\n", PORT);
+
+    client_fd = accept(server_fd, (struct sockaddr *)&address, &address_len);
+    if (client_fd < 0) {
+        perror("accept");
+        close(server_fd);
+        return 1;
+    }
+
+    time_t now = time(NULL);
+    char *time_text = ctime(&now);
+
+    send(client_fd, time_text, strlen(time_text), 0);
+    printf("Current time sent to client: %s", time_text);
+
+    close(client_fd);
+    close(server_fd);
+    return 0;
+}
+
+CLIENT PROGRAM:
+
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <unistd.h>
+#include <arpa/inet.h>
+#include <sys/socket.h>
+
+#define PORT 8080
+#define BUFFER_SIZE 100
+
+int main(int argc, char *argv[]) {
+    int sock_fd;
+    struct sockaddr_in server_address;
+    char buffer[BUFFER_SIZE];
+    const char *server_ip = "127.0.0.1";
+
+    if (argc == 2) {
+        server_ip = argv[1];
+    }
+
+    sock_fd = socket(AF_INET, SOCK_STREAM, 0);
+    if (sock_fd < 0) {
+        perror("socket");
+        return 1;
+    }
+
+    memset(&server_address, 0, sizeof(server_address));
+    server_address.sin_family = AF_INET;
+    server_address.sin_port = htons(PORT);
+
+    if (inet_pton(AF_INET, server_ip, &server_address.sin_addr) <= 0) {
+        printf("Invalid server IP address.\n");
+        close(sock_fd);
+        return 1;
+    }
+
+    if (connect(sock_fd, (struct sockaddr *)&server_address,
+                sizeof(server_address)) < 0) {
+        perror("connect");
+        close(sock_fd);
+        return 1;
+    }
+
+    memset(buffer, 0, sizeof(buffer));
+    recv(sock_fd, buffer, sizeof(buffer) - 1, 0);
+
+    printf("Current time received from server: %s", buffer);
+
+    close(sock_fd);
+    return 0;
+}
+
+COMPILATION AND EXECUTION:
+
+Terminal 1:
+gcc time_server.c -o time_server
+./time_server
+
+Terminal 2:
+gcc time_client.c -o time_client
+./time_client 127.0.0.1
+
+SAMPLE OUTPUT:
+
+Server:
+Time server is running on port 8080...
+Current time sent to client: Wed Jun 03 10:30:00 2026
+
+Client:
+Current time received from server: Wed Jun 03 10:30:00 2026
+
+OBSERVATION:
+1. Server waits for a client connection.
+2. Client connects to the server using IP address and port number.
+3. Server sends current system time after accepting connection.
+4. Client receives and displays the time.
+
+RESULT:
+Client-server communication using TCP sockets was implemented successfully. The server sent the current system time to the client.

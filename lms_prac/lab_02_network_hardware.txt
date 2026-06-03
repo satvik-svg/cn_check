@@ -1,0 +1,96 @@
+COMPUTER NETWORKS LAB PRACTICAL
+LAB 2: STUDY OF NETWORK HARDWARE
+
+AIM:
+To study and learn network hardware such as NIC card, NFC, RJ45 connector, crimping tool, and CAT6 cable.
+
+REQUIREMENTS:
+1. Network Interface Card (NIC)
+2. RJ45 connectors
+3. CAT6 cable
+4. Crimping tool
+5. Cable tester
+6. Switch or router
+7. Computer systems
+
+THEORY:
+Network hardware includes the physical devices and components used to build and maintain a computer network. These devices help systems connect, communicate, and share data.
+
+IMPORTANT NETWORK HARDWARE:
+
+1. Network Interface Card (NIC):
+A NIC is a hardware component that allows a computer to connect to a network. It may be wired or wireless. Every NIC has a unique physical address called a MAC address.
+
+2. NFC:
+NFC stands for Near Field Communication. It is a short-range wireless communication technology used for communication between nearby devices. It is commonly used in contactless payments, ID cards, and quick device pairing.
+
+3. RJ45 Connector:
+RJ45 is an 8-pin connector used with twisted-pair Ethernet cables. It is commonly used in LAN connections.
+
+4. Crimping Tool:
+A crimping tool is used to attach RJ45 connectors to Ethernet cables. It presses the connector pins into the cable wires and locks the connector.
+
+5. CAT6 Cable:
+CAT6 is a twisted-pair Ethernet cable used for high-speed LAN communication. It contains four twisted pairs of copper wires.
+
+6. Cable Tester:
+A cable tester checks whether a network cable is properly crimped. It verifies continuity and correct wire order.
+
+ETHERNET CABLE COLOR STANDARDS:
+
+T568A color order:
+1. White-green
+2. Green
+3. White-orange
+4. Blue
+5. White-blue
+6. Orange
+7. White-brown
+8. Brown
+
+T568B color order:
+1. White-orange
+2. Orange
+3. White-green
+4. Blue
+5. White-blue
+6. Green
+7. White-brown
+8. Brown
+
+TYPES OF ETHERNET CABLE:
+
+1. Straight-through cable:
+Same wiring standard is used at both ends, usually T568B to T568B. It is used to connect different types of devices such as PC to switch and switch to router.
+
+2. Crossover cable:
+T568A is used at one end and T568B at the other end. It is used in older networks to connect similar devices such as PC to PC or switch to switch.
+
+PROCEDURE FOR CRIMPING A CAT6 CABLE:
+1. Cut the CAT6 cable to the required length.
+2. Remove about 2 cm of the outer insulation carefully.
+3. Untwist the wire pairs.
+4. Arrange the wires according to T568A or T568B standard.
+5. Trim all wires equally.
+6. Insert the wires into the RJ45 connector.
+7. Ensure each wire reaches the end of the connector.
+8. Insert the connector into the crimping tool.
+9. Press the crimping tool firmly.
+10. Repeat the same process for the other end.
+11. Test the cable using a cable tester.
+
+OBSERVATION:
+1. NIC provides network connectivity to a system.
+2. RJ45 connector is used to terminate Ethernet cables.
+3. CAT6 cable contains four twisted pairs.
+4. Crimping must follow proper color order.
+5. Cable tester confirms whether the cable is working correctly.
+
+PRECAUTIONS:
+1. Do not cut internal wires while removing outer insulation.
+2. Maintain correct color sequence.
+3. Insert all wires fully into the RJ45 connector.
+4. Test the cable after crimping.
+
+RESULT:
+Network hardware components were studied successfully. The process of identifying and crimping Ethernet cables using RJ45 connectors and a crimping tool was understood.

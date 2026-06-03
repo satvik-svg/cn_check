@@ -1,0 +1,98 @@
+END SEM COMPUTER NETWORKS LAB IT302P
+PRACTICAL 2: ESTABLISH A PHYSICAL PEER-TO-PEER NETWORK CONNECTION
+
+AIM:
+To establish a physical peer-to-peer network connection using two or more systems with network interface card, network cables, switch, and router in a LAN.
+
+REQUIREMENTS:
+1. Two or more computer systems
+2. Network Interface Card (NIC) in each system
+3. CAT5e or CAT6 Ethernet cables
+4. RJ45 connectors
+5. Switch
+6. Router
+7. Command Prompt or Terminal
+
+THEORY:
+A peer-to-peer network is a network in which each computer can act as both client and server. No dedicated server is required. Systems can directly share files, printers, and other resources.
+
+In a LAN, peer-to-peer communication is established by connecting systems through a switch or router and assigning IP addresses from the same subnet.
+
+NETWORK DIAGRAM:
+
+              Router
+                |
+              Switch
+         /       |       \
+       PC1      PC2      PC3
+
+IP ADDRESS PLAN:
+
+Device      IP Address        Subnet Mask        Gateway
+Router      192.168.10.1      255.255.255.0      -
+PC1         192.168.10.11     255.255.255.0      192.168.10.1
+PC2         192.168.10.12     255.255.255.0      192.168.10.1
+PC3         192.168.10.13     255.255.255.0      192.168.10.1
+
+PROCEDURE:
+1. Check that each computer has a working NIC.
+2. Connect all computers to the switch using Ethernet cables.
+3. Connect the switch to the router if gateway or internet access is required.
+4. Check link lights on NIC, switch, and router.
+5. Assign static IP addresses to all systems according to the IP address plan.
+6. Set subnet mask as 255.255.255.0.
+7. Set default gateway as router IP address 192.168.10.1.
+8. Open Command Prompt or Terminal on PC1.
+9. Run ping 192.168.10.12 to test connectivity with PC2.
+10. Run ping 192.168.10.13 to test connectivity with PC3.
+11. Repeat ping tests from other systems.
+12. Create a shared folder on one PC and access it from another PC.
+
+COMMANDS:
+
+From PC1:
+ping 192.168.10.12
+ping 192.168.10.13
+ping 192.168.10.1
+
+From PC2:
+ping 192.168.10.11
+ping 192.168.10.13
+
+SAMPLE OUTPUT:
+
+C:\> ping 192.168.10.12
+
+Pinging 192.168.10.12 with 32 bytes of data:
+Reply from 192.168.10.12: bytes=32 time<1ms TTL=128
+Reply from 192.168.10.12: bytes=32 time<1ms TTL=128
+Reply from 192.168.10.12: bytes=32 time<1ms TTL=128
+Reply from 192.168.10.12: bytes=32 time<1ms TTL=128
+
+Ping statistics for 192.168.10.12:
+Packets: Sent = 4, Received = 4, Lost = 0
+
+FILE SHARING TEST:
+1. On PC1, create a folder named Shared.
+2. Right-click the folder and enable sharing permission.
+3. On PC2, open File Explorer.
+4. Enter \\192.168.10.11\Shared in the address bar.
+5. Copy a small test file.
+6. If the file opens or copies successfully, peer-to-peer sharing is working.
+
+OBSERVATION:
+1. Link lights were active on connected ports.
+2. All systems were configured in the same IP network.
+3. Ping replies confirmed connectivity between systems.
+4. File sharing confirmed peer-to-peer communication.
+5. Router acted as the gateway for the LAN.
+
+TROUBLESHOOTING:
+1. If ping fails, verify IP address and subnet mask.
+2. Check cable and switch port.
+3. Disable or configure firewall if ICMP is blocked.
+4. Verify that both systems are in the same network.
+5. Check router and switch power status.
+
+RESULT:
+A physical peer-to-peer network connection was established successfully using two or more systems, NICs, network cables, switch, and router in a LAN.

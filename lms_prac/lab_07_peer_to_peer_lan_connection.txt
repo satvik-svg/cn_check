@@ -1,0 +1,72 @@
+COMPUTER NETWORKS LAB PRACTICAL
+LAB 7: ESTABLISH A PEER-TO-PEER NETWORK CONNECTION IN A LAN
+
+AIM:
+To establish a peer-to-peer network connection using two or more systems with Network Interface Card (NIC), network cables, switches, and router in a LAN.
+
+REQUIREMENTS:
+1. Two or more computers
+2. NIC card in each computer
+3. CAT6 network cables
+4. Switch
+5. Router
+6. RJ45 connectors
+7. Operating system network settings
+
+THEORY:
+In a peer-to-peer network, each computer can act as both client and server. No dedicated server is required. Each system can share files, printers, or other resources with other systems on the same LAN.
+
+This type of network is simple, low cost, and suitable for small offices, laboratories, and home networks.
+
+NETWORK DIAGRAM:
+
+             Router
+               |
+             Switch
+        /       |       \
+      PC1      PC2      PC3
+
+IP ADDRESS PLAN:
+
+Device    IP Address       Subnet Mask       Gateway
+Router    192.168.20.1     255.255.255.0     -
+PC1       192.168.20.11    255.255.255.0     192.168.20.1
+PC2       192.168.20.12    255.255.255.0     192.168.20.1
+PC3       192.168.20.13    255.255.255.0     192.168.20.1
+
+PROCEDURE:
+1. Connect the router to the switch.
+2. Connect all systems to the switch using CAT6 cables.
+3. Check link indicators on NIC, switch, and router.
+4. Assign IP addresses manually or enable DHCP on the router.
+5. Ensure all systems are in the same subnet.
+6. Configure firewall rules if ping or sharing is blocked.
+7. From PC1, ping PC2 and PC3.
+8. From PC2, ping PC1 and the router.
+9. Create a shared folder on PC1.
+10. Access the shared folder from PC2 using the IP address of PC1.
+11. Transfer a small test file to verify communication.
+
+SAMPLE CONNECTIVITY TEST:
+
+PC1> ping 192.168.20.12
+Reply from 192.168.20.12: bytes=32 time<1ms TTL=128
+
+PC2> ping 192.168.20.1
+Reply from 192.168.20.1: bytes=32 time<1ms TTL=64
+
+FILE SHARING TEST:
+1. On PC1, create a folder named Shared.
+2. Enable sharing permission for the folder.
+3. On PC2, open Run dialog or file explorer.
+4. Enter \\192.168.20.11\Shared.
+5. Copy a test file to confirm peer-to-peer file sharing.
+
+OBSERVATION:
+1. All systems received or were assigned valid IP addresses.
+2. Ping replies confirmed LAN connectivity.
+3. File sharing verified peer-to-peer communication.
+4. Router provided gateway service for the LAN.
+
+RESULT:
+A peer-to-peer LAN connection was established successfully using NICs, network cables, switch, and router.

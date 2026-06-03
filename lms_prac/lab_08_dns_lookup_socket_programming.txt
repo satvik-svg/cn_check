@@ -1,0 +1,104 @@
+COMPUTER NETWORKS LAB PRACTICAL
+LAB 8: DNS LOOKUP USING SOCKET PROGRAMMING
+
+AIM:
+To implement socket programming to perform DNS lookup and display the IP address of a given domain name.
+
+REQUIREMENTS:
+1. C compiler
+2. Internet connection
+3. Terminal or Command Prompt
+
+THEORY:
+DNS stands for Domain Name System. It converts human-readable domain names such as google.com into IP addresses such as 142.250.183.14. This process is called name resolution.
+
+In C, DNS lookup can be performed using socket-related library functions such as getaddrinfo(). The result may contain IPv4 and IPv6 addresses depending on the domain and network configuration.
+
+IMPORTANT FUNCTIONS:
+1. getaddrinfo(): Resolves domain name into address information.
+2. inet_ntop(): Converts binary IP address into readable text form.
+3. freeaddrinfo(): Releases memory allocated by getaddrinfo().
+
+ALGORITHM:
+1. Read domain name from the user.
+2. Initialize hints for address lookup.
+3. Call getaddrinfo() to resolve the domain.
+4. Traverse the returned address list.
+5. Convert each address to readable format using inet_ntop().
+6. Display IPv4 and IPv6 addresses.
+7. Free allocated address information.
+
+PROGRAM:
+
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <sys/types.h>
+#include <sys/socket.h>
+#include <netdb.h>
+#include <arpa/inet.h>
+
+int main(void) {
+    char domain[256];
+    struct addrinfo hints;
+    struct addrinfo *result;
+    struct addrinfo *p;
+    int status;
+
+    printf("Enter domain name: ");
+    scanf("%255s", domain);
+
+    memset(&hints, 0, sizeof(hints));
+    hints.ai_family = AF_UNSPEC;
+    hints.ai_socktype = SOCK_STREAM;
+
+    status = getaddrinfo(domain, NULL, &hints, &result);
+    if (status != 0) {
+        printf("DNS lookup failed: %s\n", gai_strerror(status));
+        return 1;
+    }
+
+    printf("IP addresses for %s:\n", domain);
+
+    for (p = result; p != NULL; p = p->ai_next) {
+        void *address;
+        char ip_string[INET6_ADDRSTRLEN];
+
+        if (p->ai_family == AF_INET) {
+            struct sockaddr_in *ipv4 = (struct sockaddr_in *)p->ai_addr;
+            address = &(ipv4->sin_addr);
+            inet_ntop(p->ai_family, address, ip_string, sizeof(ip_string));
+            printf("IPv4: %s\n", ip_string);
+        } else if (p->ai_family == AF_INET6) {
+            struct sockaddr_in6 *ipv6 = (struct sockaddr_in6 *)p->ai_addr;
+            address = &(ipv6->sin6_addr);
+            inet_ntop(p->ai_family, address, ip_string, sizeof(ip_string));
+            printf("IPv6: %s\n", ip_string);
+        }
+    }
+
+    freeaddrinfo(result);
+    return 0;
+}
+
+COMPILATION AND EXECUTION:
+gcc dns_lookup.c -o dns_lookup
+./dns_lookup
+
+SAMPLE OUTPUT:
+
+Enter domain name: example.com
+IP addresses for example.com:
+IPv4: 93.184.216.34
+IPv6: 2606:2800:220:1:248:1893:25c8:1946
+
+Note:
+Actual IP addresses may vary depending on DNS server, location, and network.
+
+OBSERVATION:
+1. Domain names are resolved into IP addresses using DNS.
+2. getaddrinfo() may return multiple addresses.
+3. Both IPv4 and IPv6 addresses can be displayed.
+
+RESULT:
+Socket programming was used successfully to perform DNS lookup and display IP addresses for a given domain name.

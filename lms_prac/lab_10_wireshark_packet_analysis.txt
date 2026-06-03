@@ -1,0 +1,101 @@
+COMPUTER NETWORKS LAB PRACTICAL
+LAB 10: INSTALL WIRESHARK AND CAPTURE LOCAL TRAFFIC
+
+AIM:
+To install the Wireshark network packet analysis tool and capture and analyze local network traffic.
+
+REQUIREMENTS:
+1. Computer with administrator permission
+2. Internet connection
+3. Wireshark installer
+4. Active LAN or WiFi connection
+
+THEORY:
+Wireshark is a packet analyzer used to capture, inspect, and analyze network packets. It is useful for troubleshooting, protocol analysis, network learning, and security monitoring.
+
+Wireshark can capture and display protocols such as ARP, ICMP, DNS, TCP, UDP, HTTP, HTTPS, and DHCP.
+
+INSTALLATION PROCEDURE:
+
+Windows:
+1. Download Wireshark from the official Wireshark website.
+2. Run the installer.
+3. Install Npcap when prompted.
+4. Complete the installation.
+5. Open Wireshark.
+
+Linux:
+1. Install Wireshark using the package manager.
+2. Add user permission for packet capture if required.
+3. Open Wireshark from the application menu or terminal.
+
+macOS:
+1. Download Wireshark for macOS.
+2. Install the application.
+3. Install or enable capture permissions if prompted.
+4. Open Wireshark.
+
+CAPTURE PROCEDURE:
+1. Open Wireshark.
+2. Select the active network interface such as Ethernet or WiFi.
+3. Click the start capture button.
+4. Generate traffic using commands:
+   ping 8.8.8.8
+   nslookup example.com
+5. Stop capture after collecting enough packets.
+6. Apply filters to analyze traffic.
+7. Observe source address, destination address, protocol, length, and packet information.
+
+USEFUL WIRESHARK FILTERS:
+
+Filter                     Purpose
+arp                        Shows ARP packets.
+icmp                       Shows ping packets.
+dns                        Shows DNS query and response packets.
+tcp                        Shows TCP packets.
+udp                        Shows UDP packets.
+ip.addr == 192.168.1.10    Shows packets related to a specific IP address.
+tcp.port == 80             Shows HTTP traffic using port 80.
+
+PACKET ANALYSIS:
+
+1. ICMP packet:
+Source IP: Local system IP
+Destination IP: Remote host IP
+Protocol: ICMP
+Information: Echo request or echo reply
+
+2. DNS packet:
+Source IP: Local system IP
+Destination IP: DNS server IP
+Protocol: DNS
+Information: Standard query or standard query response
+
+3. TCP packet:
+Source port: Client random port
+Destination port: Server service port
+Flags: SYN, ACK, FIN, or RST
+
+SAMPLE OBSERVATION TABLE:
+
+Packet No.    Source          Destination     Protocol    Description
+1             192.168.1.10    192.168.1.1     ARP         Who has gateway IP?
+2             192.168.1.10    8.8.8.8         ICMP        Echo request
+3             8.8.8.8         192.168.1.10    ICMP        Echo reply
+4             192.168.1.10    8.8.8.8         DNS         Domain query
+5             8.8.8.8         192.168.1.10    DNS         Query response
+
+PRECAUTIONS:
+1. Capture packets only on networks where permission is available.
+2. Do not capture sensitive personal data.
+3. Stop capture when enough packets are collected.
+4. Use filters to focus on required traffic.
+
+OBSERVATION:
+1. Wireshark displayed live packets from the selected network interface.
+2. ICMP packets were captured during ping.
+3. DNS packets were captured during domain lookup.
+4. Packet details showed source IP, destination IP, protocol, and packet information.
+
+RESULT:
+Wireshark was installed and used successfully to capture and analyze local network traffic such as ARP, ICMP, DNS, TCP, and UDP packets.

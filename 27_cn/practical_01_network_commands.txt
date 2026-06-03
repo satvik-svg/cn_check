@@ -1,0 +1,134 @@
+END SEM COMPUTER NETWORKS LAB IT302P
+PRACTICAL 1: RUNNING AND USING NETWORK SERVICES/COMMANDS
+
+AIM:
+To run and use network services and commands like ifconfig, ping, traceroute, nslookup, telnet, ftp, etc.
+
+REQUIREMENTS:
+1. Computer system with Linux/macOS/Windows
+2. Terminal or Command Prompt
+3. LAN or internet connection
+4. Basic network access
+
+THEORY:
+Network commands are used to check network configuration, test connectivity, trace routing paths, resolve domain names, and connect to remote services. These commands are important for network troubleshooting and administration.
+
+IMPORTANT COMMANDS:
+
+1. ifconfig:
+The ifconfig command displays and configures network interfaces in Linux/macOS.
+
+Command:
+ifconfig
+
+Alternative command in modern Linux:
+ip addr
+
+Use:
+It shows IP address, MAC address, netmask, broadcast address, and interface status.
+
+2. ping:
+The ping command checks whether a host is reachable on the network. It sends ICMP echo request packets and receives ICMP echo replies.
+
+Command:
+ping google.com
+ping 8.8.8.8
+
+Linux/macOS limited packet command:
+ping -c 4 8.8.8.8
+
+3. traceroute:
+The traceroute command displays the route taken by packets from source to destination.
+
+Command:
+traceroute google.com
+
+Windows alternative:
+tracert google.com
+
+4. nslookup:
+The nslookup command is used to query DNS servers and resolve domain names into IP addresses.
+
+Command:
+nslookup google.com
+
+5. telnet:
+Telnet is used to connect to a remote host on a specific TCP port. It is also useful for testing whether a port is open.
+
+Command:
+telnet hostname port
+
+Example:
+telnet example.com 80
+
+6. ftp:
+FTP stands for File Transfer Protocol. It is used to transfer files between a client and an FTP server.
+
+Command:
+ftp hostname
+
+PROCEDURE:
+1. Open Terminal or Command Prompt.
+2. Run ifconfig or ip addr to display network interface details.
+3. Note down IP address, MAC address, netmask, and active interface name.
+4. Use ping 127.0.0.1 to test the local TCP/IP stack.
+5. Use ping gateway-ip to test LAN connectivity.
+6. Use ping 8.8.8.8 to test internet connectivity.
+7. Use traceroute google.com to observe the path followed by packets.
+8. Use nslookup google.com to resolve the domain name.
+9. Use telnet example.com 80 to check TCP connectivity to port 80.
+10. Use ftp hostname to connect to an FTP server if available.
+
+SAMPLE OUTPUT:
+
+1. ifconfig output:
+en0: flags=8863<UP,BROADCAST,SMART,RUNNING,SIMPLEX,MULTICAST>
+        inet 192.168.1.15 netmask 0xffffff00 broadcast 192.168.1.255
+        ether aa:bb:cc:dd:ee:ff
+
+2. ping output:
+PING 8.8.8.8 (8.8.8.8): 56 data bytes
+64 bytes from 8.8.8.8: icmp_seq=0 ttl=117 time=22.4 ms
+64 bytes from 8.8.8.8: icmp_seq=1 ttl=117 time=23.1 ms
+64 bytes from 8.8.8.8: icmp_seq=2 ttl=117 time=22.8 ms
+64 bytes from 8.8.8.8: icmp_seq=3 ttl=117 time=23.0 ms
+
+3. traceroute output:
+traceroute to google.com
+1  192.168.1.1
+2  10.10.0.1
+3  isp-router.example
+4  google.com
+
+4. nslookup output:
+Server:  8.8.8.8
+Address: 8.8.8.8#53
+
+Name: google.com
+Address: 142.250.183.14
+
+5. telnet output:
+Trying 93.184.216.34...
+Connected to example.com.
+
+6. ftp output:
+Connected to ftp.example.com.
+Name: user
+Password:
+ftp>
+
+OBSERVATION:
+1. ifconfig displays the IP configuration of network interfaces.
+2. ping confirms whether a host is reachable.
+3. traceroute shows intermediate routers between source and destination.
+4. nslookup resolves domain names using DNS.
+5. telnet checks connectivity to a specific TCP port.
+6. ftp provides file transfer access to an FTP server.
+
+PRECAUTIONS:
+1. Use only authorized networks and servers.
+2. Do not use telnet for sensitive login because it is unencrypted.
+3. FTP also transfers data in plain text, so secure alternatives are preferred in real networks.
+
+RESULT:
+Network services and commands such as ifconfig, ping, traceroute, nslookup, telnet, and ftp were executed and studied successfully.

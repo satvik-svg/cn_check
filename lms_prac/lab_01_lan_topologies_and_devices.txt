@@ -1,0 +1,137 @@
+COMPUTER NETWORKS LAB PRACTICAL
+LAB 1: STUDY OF LAN USING DIFFERENT TOPOLOGIES AND CONNECTING DEVICES
+
+AIM:
+To study Local Area Network (LAN) topologies and different network connecting devices such as hubs, switches, routers, bridges, repeaters, access points, and gateways.
+
+REQUIREMENTS:
+1. Computers or network nodes
+2. Ethernet cables
+3. Hub or switch
+4. Router
+5. Network Interface Card (NIC)
+6. LAN diagram or simulation tool
+
+THEORY:
+A Local Area Network (LAN) is a computer network that connects devices within a limited area such as a computer laboratory, home, office, building, or campus. LANs are used for file sharing, printer sharing, internet sharing, database access, and communication between systems.
+
+Network topology is the physical or logical arrangement of devices in a network. The choice of topology affects cost, speed, reliability, fault tolerance, and ease of troubleshooting.
+
+TYPES OF LAN TOPOLOGIES:
+
+1. Bus Topology:
+In bus topology, all devices are connected to a single backbone cable. Data travels along the cable and is received by all systems, but only the intended system accepts it.
+
+Advantages:
+- Simple to install.
+- Requires less cable.
+- Low cost for small networks.
+
+Disadvantages:
+- Backbone cable failure affects the whole network.
+- Difficult to troubleshoot.
+- Performance decreases as the number of devices increases.
+
+2. Star Topology:
+In star topology, all devices are connected to a central device such as a hub or switch.
+
+Advantages:
+- Easy to install and manage.
+- Failure of one cable affects only one device.
+- Easy to add or remove nodes.
+
+Disadvantages:
+- Central device failure affects the entire network.
+- Requires more cable than bus topology.
+
+3. Ring Topology:
+In ring topology, each device is connected to two neighboring devices, forming a circular path.
+
+Advantages:
+- Predictable data transmission.
+- No collision in token-based ring networks.
+
+Disadvantages:
+- Failure of one device or link can disturb communication.
+- Troubleshooting is difficult.
+
+4. Mesh Topology:
+In mesh topology, devices are connected through multiple paths.
+
+Advantages:
+- Highly reliable.
+- Fault tolerant.
+- Data can travel through alternate paths.
+
+Disadvantages:
+- Expensive.
+- Complex cabling and configuration.
+
+5. Tree Topology:
+Tree topology is a combination of star and bus topology. Groups of star networks are connected to a backbone.
+
+Advantages:
+- Scalable.
+- Easy to expand in hierarchical networks.
+
+Disadvantages:
+- Backbone failure affects many nodes.
+- More cabling is required.
+
+6. Hybrid Topology:
+Hybrid topology is a combination of two or more different topologies.
+
+Advantages:
+- Flexible.
+- Suitable for large networks.
+
+Disadvantages:
+- Complex design.
+- Higher cost.
+
+NETWORK CONNECTING DEVICES:
+
+1. Repeater:
+A repeater works at the physical layer. It regenerates weak signals so that data can travel longer distances.
+
+2. Hub:
+A hub works at the physical layer. It receives data from one port and broadcasts it to all other ports. It does not filter traffic.
+
+3. Bridge:
+A bridge works at the data link layer. It connects two LAN segments and filters frames using MAC addresses.
+
+4. Switch:
+A switch works mainly at the data link layer. It forwards frames to the correct destination port using MAC addresses. It is faster and more efficient than a hub.
+
+5. Router:
+A router works at the network layer. It connects different networks and forwards packets based on IP addresses.
+
+6. Gateway:
+A gateway connects networks that may use different protocols. It can operate at multiple layers.
+
+7. Access Point:
+An access point allows wireless devices to connect to a wired LAN.
+
+8. Modem:
+A modem converts digital signals into a form suitable for transmission over telephone, cable, or fiber networks.
+
+PROCEDURE:
+1. Identify available network devices such as hub, switch, router, and NIC.
+2. Observe ports, indicators, and labels on each device.
+3. Draw diagrams of bus, star, ring, mesh, tree, and hybrid topologies.
+4. Connect two or more computers to a switch using Ethernet cables.
+5. Assign IP addresses to the computers in the same network.
+6. Test connectivity using the ping command.
+7. Observe how a hub broadcasts data to all ports.
+8. Observe how a switch forwards frames to the correct destination.
+9. Connect a router and understand communication between different networks.
+10. Record observations.
+
+OBSERVATION:
+1. In a star topology, every system connects to a central hub or switch.
+2. A switch is more efficient than a hub because it forwards data only to the required port.
+3. A router is required to connect different IP networks.
+4. LAN performance depends on topology, cable quality, device speed, and traffic load.
+
+RESULT:
+Different LAN topologies and network connecting devices were studied successfully. The functions of hubs, switches, routers, repeaters, bridges, gateways, access points, and modems were understood.

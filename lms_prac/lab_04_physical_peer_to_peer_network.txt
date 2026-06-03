@@ -1,0 +1,80 @@
+COMPUTER NETWORKS LAB PRACTICAL
+LAB 4: ESTABLISH A PHYSICAL PEER-TO-PEER NETWORK COMMUNICATION
+
+AIM:
+To establish physical peer-to-peer network communication using two or more systems with network interface cards, network cables, switches, and routers in a LAN.
+
+REQUIREMENTS:
+1. Two or more computers
+2. NIC in each system
+3. CAT5e or CAT6 Ethernet cables
+4. Switch or router
+5. RJ45 connectors
+6. Command Prompt or Terminal
+
+THEORY:
+A peer-to-peer network allows computers to communicate directly without requiring a dedicated server. Each computer can share resources and communicate with other computers in the same LAN.
+
+For successful communication:
+1. Each system must have a working NIC.
+2. Devices must be physically connected using proper cables.
+3. IP addresses must belong to the same network.
+4. Subnet masks must be correctly configured.
+5. Firewall settings should allow ICMP or file sharing if required.
+
+IP ADDRESS PLAN:
+
+System    IP Address       Subnet Mask       Gateway
+PC1       192.168.10.1     255.255.255.0     192.168.10.254
+PC2       192.168.10.2     255.255.255.0     192.168.10.254
+PC3       192.168.10.3     255.255.255.0     192.168.10.254
+
+If no router is used, the gateway may be left blank.
+
+NETWORK DIAGRAM:
+
+PC1 ----\
+        \
+         Switch/Router ---- LAN
+        /
+PC2 ----
+        \
+         PC3
+
+PROCEDURE:
+1. Check that each system has a working NIC.
+2. Connect each computer to a switch using Ethernet cables.
+3. Check link lights on NIC and switch ports.
+4. Assign static IP addresses to all systems from the same network.
+5. Set subnet mask as 255.255.255.0.
+6. Open Command Prompt or Terminal.
+7. From PC1, run ping 192.168.10.2.
+8. From PC2, run ping 192.168.10.1.
+9. Repeat ping tests for all connected systems.
+10. If a router is present, configure the gateway IP and test gateway reachability.
+
+SAMPLE OUTPUT:
+
+C:\> ping 192.168.10.2
+
+Reply from 192.168.10.2: bytes=32 time<1ms TTL=128
+Reply from 192.168.10.2: bytes=32 time<1ms TTL=128
+Reply from 192.168.10.2: bytes=32 time<1ms TTL=128
+Reply from 192.168.10.2: bytes=32 time<1ms TTL=128
+
+Packets: Sent = 4, Received = 4, Lost = 0
+
+OBSERVATION:
+1. Link lights turned on after cable connection.
+2. Systems in the same subnet communicated successfully.
+3. Ping replies confirmed peer-to-peer connectivity.
+4. Wrong IP address or subnet mask caused communication failure.
+
+TROUBLESHOOTING:
+1. Check cable connection if link light is off.
+2. Verify IP address and subnet mask.
+3. Disable or configure firewall if ping is blocked.
+4. Check switch or router power.
+
+RESULT:
+Physical peer-to-peer network communication was established successfully using two or more systems in a LAN.

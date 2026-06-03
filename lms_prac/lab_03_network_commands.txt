@@ -1,0 +1,104 @@
+COMPUTER NETWORKS LAB PRACTICAL
+LAB 3: RUNNING AND USING NETWORK SERVICES AND COMMANDS
+
+AIM:
+To run and use network commands such as ipconfig, ping, traceroute, nslookup, telnet, and ftp.
+
+REQUIREMENTS:
+1. Computer with network connection
+2. Command Prompt, PowerShell, or Terminal
+3. Internet or LAN connectivity
+
+THEORY:
+Network commands are used to check network configuration, test connectivity, trace packet routes, resolve domain names, and connect to remote services. These commands are useful for network troubleshooting and administration.
+
+IMPORTANT COMMANDS:
+
+1. ipconfig:
+Used in Windows to display IP address, subnet mask, default gateway, DNS server, and MAC address.
+
+Command:
+ipconfig /all
+
+Linux/macOS alternative:
+ifconfig
+ip addr
+
+2. ping:
+Used to test whether a host is reachable. It sends ICMP echo request packets and waits for echo replies.
+
+Command:
+ping 8.8.8.8
+
+Linux/macOS limited packet command:
+ping -c 4 8.8.8.8
+
+3. traceroute / tracert:
+Used to show the path taken by packets from source to destination.
+
+Windows command:
+tracert google.com
+
+Linux/macOS command:
+traceroute google.com
+
+4. nslookup:
+Used to resolve a domain name into an IP address.
+
+Command:
+nslookup google.com
+
+5. telnet:
+Used to test TCP connection to a remote host and port.
+
+Command:
+telnet hostname port
+
+Example:
+telnet example.com 80
+
+6. ftp:
+Used to connect to an FTP server for file transfer.
+
+Command:
+ftp hostname
+
+PROCEDURE:
+1. Open Command Prompt or Terminal.
+2. Run ipconfig /all on Windows or ip addr on Linux.
+3. Note the IP address, subnet mask, default gateway, DNS server, and MAC address.
+4. Run ping 127.0.0.1 to test the local TCP/IP stack.
+5. Run ping gateway-ip to test LAN connectivity.
+6. Run ping 8.8.8.8 to test internet connectivity.
+7. Run tracert google.com or traceroute google.com to view packet route.
+8. Run nslookup google.com to test DNS resolution.
+9. Run telnet hostname port to test TCP service connectivity.
+10. Run ftp hostname to connect to an FTP server if available.
+
+SAMPLE OUTPUT:
+
+IP configuration:
+IPv4 Address . . . . . . . . . . : 192.168.1.10
+Subnet Mask . . . . . . . . . . : 255.255.255.0
+Default Gateway . . . . . . . . : 192.168.1.1
+DNS Servers . . . . . . . . . . : 8.8.8.8
+
+Ping output:
+Reply from 8.8.8.8: bytes=32 time=24ms TTL=117
+Reply from 8.8.8.8: bytes=32 time=25ms TTL=117
+Packets: Sent = 4, Received = 4, Lost = 0
+
+NS lookup output:
+Name: google.com
+Address: 142.250.183.14
+
+OBSERVATION:
+1. ipconfig or ip addr displays local network configuration.
+2. ping verifies host reachability.
+3. traceroute or tracert displays intermediate routers.
+4. nslookup verifies DNS resolution.
+5. telnet checks whether a TCP port is open.
+6. ftp is used for file transfer with FTP servers.
+
+RESULT:
+Network service commands were executed and studied successfully.
